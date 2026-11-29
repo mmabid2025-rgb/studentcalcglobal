@@ -16,9 +16,9 @@
 <section class="calculator" aria-labelledby="study-title">
 <h1 id="study-title">Study Hours Calculator</h1>
 <p>Estimate how much time you could allocate to each subject when you split one study period equally.</p>
-<label for="hours">Available study hours</label><input id="hours" min="0" step="0.25" type="number" inputmode="decimal" aria-describedby="study-help">
+<label for="hours">Available study hours</label><input id="hours" min="0" step="any" type="number" inputmode="decimal" aria-describedby="study-help">
 <label for="subjects">Number of subjects</label><input id="subjects" min="1" step="1" type="number" inputmode="numeric" aria-describedby="study-help">
-<p id="study-help" class="muted">Enter the total hours available in the same planning period and the number of subjects to include.</p>
+<p id="study-help" class="muted">Enter the total hours available in the same planning period and the number of subjects to include. Decimal hours are accepted (for example, 1.5 hours is 1 hour 30 minutes).</p>
 <button class="btn primary" id="calc" type="button">Plan study time</button>
 <div class="result hidden" id="result" role="status" aria-live="polite"></div>
 </section>
