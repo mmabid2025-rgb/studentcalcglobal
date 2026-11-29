@@ -262,7 +262,7 @@ SAFE CODE / CONTENT IMPROVEMENTS ON THIS BRANCH
 - articles/course-credits-and-gpa.html: added a cautious section answering whether electives count toward GPA. It explicitly says policy varies and directs readers to the institution's transcript legend and current academic regulations; no universal rule is asserted.
 
 VALIDATION FOR THIS REFRESH
-- Static assertions to run after these commits: one Privacy heading on the age page; decimal-hour helper and step=any on Study Hours; step=any and no-universal-increment caveat on Credit Hours; elective section present with institutional-policy caveat.
+- Static assertions after these commits: 6/6 passed — one Privacy heading on Age; combined local-processing disclosure; decimal-hour helper and step=any on Study Hours; step=any and no-universal-increment caveat on Credit Hours; elective section present with institutional-policy caveat; audit report updated.
 - No JavaScript calculation code was changed in this refresh. Existing calculator logic checks remain recorded above.
 - No full browser, mobile, keyboard-only or screen-reader QA is claimed.
 
@@ -277,3 +277,13 @@ BLOCKERS
 - Netlify management is not connected, so production redirects/headers/settings and manual preview rendering cannot be inspected here.
 - No AdSense diagnostic access or exact rejection detail was returned; no approval prediction is made.
 - No backlinks, search volumes, guaranteed rankings, or invented grading data are claimed.
+
+
+POST-REFRESH VERIFICATION — 2026-11-29
+-------------------------------------
+- Sitemap-wide static audit: all 30 listed pages were fetched from the review branch. All 30 have a non-empty title, meta description, canonical link, exactly one H1, no noindex directive, and no duplicate HTML IDs.
+- New refresh static assertions: 6/6 passed.
+- Arithmetic spot checks: 4/4 passed (German formula sample 2.20; attendance example returns 20 future classes; 1.5 study hours divided across 3 subjects returns 0.5 hours each; 3.5 credits divided across 14 weeks returns 0.25 credits/week).
+- PR #13 latest head after refresh: 1fdf10ce116ad6a9e73964f1d5657d100316b1f3; 33 commits ahead of main, 0 behind; open, draft, mergeable=true.
+- GitHub combined status for that head: netlify/studentcalcglobal/deploy-preview SUCCESS.
+- Attempted direct page inspection of the deploy-preview homepage and five changed pages; the browser inspection service could not access the Netlify preview URL. Therefore no visual, responsive, keyboard-only or screen-reader QA is claimed.
