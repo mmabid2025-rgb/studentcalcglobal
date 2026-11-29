@@ -287,3 +287,12 @@ POST-REFRESH VERIFICATION — 2026-11-29
 - PR #13 latest head after refresh: 1fdf10ce116ad6a9e73964f1d5657d100316b1f3; 33 commits ahead of main, 0 behind; open, draft, mergeable=true.
 - GitHub combined status for that head: netlify/studentcalcglobal/deploy-preview SUCCESS.
 - Attempted direct page inspection of the deploy-preview homepage and five changed pages; the browser inspection service could not access the Netlify preview URL. Therefore no visual, responsive, keyboard-only or screen-reader QA is claimed.
+
+
+CALCULATOR-QUALITY FOLLOW-UP — 2026-11-29
+-----------------------------------------
+- Search Console query rows for the Course Credits article included low-volume questions about whether electives count toward GPA. The article now answers that there is no universal rule and directs readers to their own transcript legend and current academic regulations.
+- A source review of Marks Calculator found that it averages raw marks without asking for each assessment's maximum. This is only meaningful when all entered marks share the same maximum. The page now states this limitation clearly, explains that the output is a raw arithmetic mean (not a percentage), and associates all four mark inputs with the helper text.
+- Marks Calculator static checks: 4/4 passed (same-maximum assumption, raw-mean explanation, four helper-text associations, and different-maximum warning).
+- Arithmetic spot check: 18 + 45 = 63 total; arithmetic mean = 31.5. This confirms the stated raw-marks calculation, not a percentage conversion.
+- No calculator JavaScript was changed in this follow-up; the change clarifies the existing calculation's assumptions.
