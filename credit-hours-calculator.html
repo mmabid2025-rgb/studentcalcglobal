@@ -16,9 +16,9 @@
 <section class="calculator" aria-labelledby="credits-title">
 <h1 id="credits-title">Credit Hours Calculator</h1>
 <p>Enter your total registered credit hours. Add the number of teaching weeks if you also want a simple weekly average.</p>
-<label for="credits">Total registered credit hours</label><input id="credits" min="0.01" step="0.5" type="number" inputmode="decimal" aria-describedby="credits-help">
+<label for="credits">Total registered credit hours</label><input id="credits" min="0.01" step="any" type="number" inputmode="decimal" aria-describedby="credits-help">
 <label for="weeks">Semester weeks (optional)</label><input id="weeks" min="1" step="1" type="number" inputmode="numeric" aria-describedby="credits-help">
-<p id="credits-help" class="muted">Use the credit total and semester length shown in your own course or academic information.</p>
+<p id="credits-help" class="muted">Use the credit total and semester length shown in your own course or academic information. Decimal credit values are accepted; this tool does not assume a universal credit increment.</p>
 <button class="btn primary" id="calc" type="button">Calculate</button>
 <div class="result hidden" id="result" role="status" aria-live="polite"></div>
 </section>
