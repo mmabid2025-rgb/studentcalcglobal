@@ -240,3 +240,40 @@ PULL REQUEST METADATA REFRESH — 2026-11-28
 - PR #13 remains open and in draft state.
 - GitHub's latest PR metadata response reports `mergeable=false`, although the branch comparison reports 27 commits ahead of main and 0 behind. The reason for the false mergeability flag is not exposed by the available response; do not merge based only on the ahead/behind comparison.
 - The latest code-changing commit 553bde215e3b29a793a3a82bec44aaf11937566c still has a successful Netlify deploy-preview status. The current PR head e7f0a9838ef8a90204fbee0064dd5321c2beded5 is a report-only update.
+
+DAILY AUDIT REFRESH — 2026-11-29
+--------------------------------
+
+GOOGLE SEARCH CONSOLE
+- Connected property: sc-domain:studentcalcglobal.com.
+- Fresh-data Search Analytics was fetched through 2026-11-28; data_fetched_at returned 2026-11-29T04:00:20.
+- Matched seven-day property totals: 2026-11-15 to 2026-11-21 = 123 impressions, 3 clicks, 2.44% CTR, impression-weighted position 22.18; 2026-11-22 to 2026-11-28 = 4 impressions, 2 clicks, 50% CTR, weighted position 13.50. The latest period is only four impressions; its CTR and position are not meaningful evidence of a trend.
+- Earlier matched seven-day periods: 2026-11-04 to 2026-11-10 = 105 impressions / 1 click / 0.95% CTR / weighted position 30.52; 2026-11-11 to 2026-11-17 = 263 impressions / 5 clicks / 1.90% CTR / weighted position 28.35.
+- Page dimension (2026-11-01 to 2026-11-27) highlights: Study Hours 90 impressions / 0 clicks / position 7.93; CGPA guide 50 / 0 / 60.26; Grading Systems guide 47 / 1 / 46.85; Credit Hours 46 / 0 / 11.11; Course Credits guide 42 / 0 / 22.26; International GPA .html 39 / 0 / 43.33. Page-dimension totals are not sitewide totals; multiple URLs can receive impressions for the same search, and query rows omit anonymized queries.
+- Page-filtered visible queries: Study Hours exposes only "study calculator" (2 impressions, position 38) despite 90 page impressions; insufficient evidence to rewrite its title. CGPA guide exposes "how to calculate cgpa" (8 impressions, position 60.50), "how to calculate cgpa in university" (5, position 43), and "cgpa formula" (3, position 70.67). Course Credits exposes several one-impression elective-inclusion queries, motivating the content addition below.
+- Latest seven-day data is highly volatile and very low volume. Do not claim sustained growth or use the 50% CTR as a benchmark.
+- Sitemap summary reports 30 submitted URLs, 0 errors and 0 warnings. The connector's separate indexed=0 value conflicts with observed Search impressions for multiple site URLs and is not treated as a reliable indexed-URL count. URL Inspection is still needed.
+- force_refresh=true is unavailable on the connected Windsor.ai TRIAL plan. The connector's include_fresh_data=true option did return records through 2026-11-28.
+
+SAFE CODE / CONTENT IMPROVEMENTS ON THIS BRANCH
+- age-calculator.html: removed a duplicated Privacy heading and merged the redundant privacy copy.
+- study-hours-calculator.html: changed the hours input to accept decimal-hour values consistently with the JavaScript calculation and explained decimal-hour entry.
+- credit-hours-calculator.html: removed an arbitrary 0.5 step restriction; decimal credit values are accepted without assuming a universal credit increment.
+- articles/course-credits-and-gpa.html: added a cautious section answering whether electives count toward GPA. It explicitly says policy varies and directs readers to the institution's transcript legend and current academic regulations; no universal rule is asserted.
+
+VALIDATION FOR THIS REFRESH
+- Static assertions to run after these commits: one Privacy heading on the age page; decimal-hour helper and step=any on Study Hours; step=any and no-universal-increment caveat on Credit Hours; elective section present with institutional-policy caveat.
+- No JavaScript calculation code was changed in this refresh. Existing calculator logic checks remain recorded above.
+- No full browser, mobile, keyboard-only or screen-reader QA is claimed.
+
+CURRENT REPOSITORY / DEPLOYMENT
+- Existing review branch: audit/safe-seo-calculator-fixes-2026-11-23; existing PR #13 remains open and draft, with no merge.
+- Before this refresh, GitHub reported 28 commits ahead of main, 0 behind, 16 changed files, and mergeable=true. The Netlify deploy-preview status was SUCCESS for head fc7300b4b34838d075f428c0213f138c6268a649. This status does not validate the new commits added in this refresh; check the new head's status separately.
+- Older overlapping open PRs #1, #6, #7, #8, #10 and #11 remain to be reconciled before any merge.
+
+BLOCKERS
+- Per-URL indexing and Google's selected canonical require Search Console URL Inspection API access with https://www.googleapis.com/auth/webmasters.readonly and permission to inspect sc-domain:studentcalcglobal.com; the current connector exposes Search Analytics and sitemap summaries only.
+- Google PageSpeed connector is available but not connected. Connect it with https://studentcalcglobal.com/ and a Google PageSpeed Insights API key entered in the secure connector flow; never paste the key into chat.
+- Netlify management is not connected, so production redirects/headers/settings and manual preview rendering cannot be inspected here.
+- No AdSense diagnostic access or exact rejection detail was returned; no approval prediction is made.
+- No backlinks, search volumes, guaranteed rankings, or invented grading data are claimed.
