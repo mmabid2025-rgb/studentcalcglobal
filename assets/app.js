@@ -31,6 +31,7 @@ function initTool(){
   if(page==="percentage")$("#calc").onclick=()=>{
     const a=readNum("#a"),b=readNum("#b");
     if(a===null||b===null||a<0||b<=0){inputError("Enter obtained marks of zero or more and a total greater than zero.");return;}
+    if(a>b){inputError("Obtained marks cannot exceed total marks in this standard percentage calculation.");return;}
     result(`<span>Percentage</span><strong>${fmt(a/b*100)}%</strong><span>Calculation: obtained ÷ total × 100.</span>`);
   };
   if(page==="grade")$("#calc").onclick=()=>{
