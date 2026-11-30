@@ -296,3 +296,67 @@ CALCULATOR-QUALITY FOLLOW-UP — 2026-11-29
 - Marks Calculator static checks: 4/4 passed (same-maximum assumption, raw-mean explanation, four helper-text associations, and different-maximum warning).
 - Arithmetic spot check: 18 + 45 = 63 total; arithmetic mean = 31.5. This confirms the stated raw-marks calculation, not a percentage conversion.
 - No calculator JavaScript was changed in this follow-up; the change clarifies the existing calculation's assumptions.
+
+
+FOLLOW-UP REVIEW — 2026-11-30
+================================
+
+GOOGLE SEARCH CONSOLE — CONNECTED DOMAIN PROPERTY
+Property: sc-domain:studentcalcglobal.com. Data fetched with include_fresh_data=true; daily rows through 2026-11-28 are treated as the latest complete comparison. The 2026-11-29 row was zero and may be incomplete, so it is excluded from matched weekly comparisons.
+
+Property-level daily totals:
+- 2026-11-15 to 2026-11-21: 123 impressions, 3 clicks, 2.44% CTR, impression-weighted average position 22.18.
+- 2026-11-22 to 2026-11-28: 4 impressions, 2 clicks, 50% CTR, weighted average position 13.50. The latter CTR and position are not meaningful because the denominator is only four impressions.
+- Property-level impressions fell by 119 (-96.7%) week over week; clicks fell from 3 to 2. This is a sharp drop in property-level web-search visibility, but seven days and four impressions are too small to diagnose a cause.
+- Search-type breakdown shows all non-zero impressions in Web search; image, video, news and Discover types returned zero for the queried dates.
+- The latest seven-day query dimension returned no visible query rows. This may reflect very small-volume/anonymized queries; it does not establish that no searches occurred.
+- Page/date rows for 2026-11-22 to 2026-11-28 include multiple page URLs for the same dates. Page-dimension impressions can exceed property-level impressions because aggregation differs when multiple URLs from the property appear for one search. Do not sum page rows as a sitewide total or call this a connector error.
+
+Page-dimension highlights for 2026-11-01 to 2026-11-29:
+- /study-hours-calculator: 90 impressions, 0 clicks, average position 7.93.
+- /articles/how-to-calculate-cgpa: 50 impressions, 0 clicks, average position 60.26.
+- /articles/grading-systems-around-world: 48 impressions, 1 click, average position 46.04.
+- /credit-hours-calculator: 46 impressions, 0 clicks, average position 11.11.
+- /articles/course-credits-and-gpa: 42 impressions, 0 clicks, average position 22.26.
+- /international-gpa-calculator.html: 40 impressions, 0 clicks, average position 42.28; extensionless /international-gpa-calculator also appears separately with 7 impressions, 0 clicks, position 9.57.
+- Homepage: 31 impressions, 8 clicks, average position 15.19.
+- /university-directory.html: 2 impressions, 0 clicks, average position 2.50. Too little data to assess.
+
+Visible query examples for 2026-11-01 to 2026-11-29:
+- "how to calculate cgpa": 8 impressions, average position 60.50.
+- "how to calculate cgpa in university": 5 impressions, position 43.
+- "cgpa formula": 3 impressions, position 70.67.
+- "gpa calculator europe": 3 impressions, position 82.
+- "high school gpa calculator for international students": 3 impressions, position 44.67.
+Counts are low; these are diagnostic examples, not search-volume estimates. Query reports may omit anonymized queries.
+
+SITEMAP
+- https://studentcalcglobal.com/sitemap.xml: 30 submitted URLs, 0 errors, 0 warnings; last submitted 2026-11-22T10:41:50Z and last downloaded 2026-11-27T19:27:22Z.
+- The connector's "indexed" field is explicitly deprecated. Do not use its value as an indexed-URL count. Successful sitemap processing is not proof that every URL is indexed.
+
+NEW SAFE PERCENTAGE-CALCULATOR FIX ON THIS BRANCH
+- assets/app.js now rejects obtained marks greater than total marks for the standard obtained/total percentage calculation instead of displaying a result above 100% without explanation.
+- percentage-calculator.html now associates visible labels with both inputs, adds helper text describing the standard calculation's limits, and gives the result region role="status" with aria-live="polite".
+- Both numeric inputs accept decimal marks and are required.
+- The helper text explicitly says this standard calculation does not include extra-credit scoring.
+
+VALIDATION FOR THIS CHANGE
+- Static checks: expected JavaScript validation branch present; both label-for/input-id associations present; both fields reference the helper text; result region has role=status and aria-live=polite; extra-credit limitation is visible.
+- Arithmetic/boundary checks: 75/100 = 75%; 100/100 = 100%; 17.5/20 = 87.5%; 101/100 is rejected; missing values, negative obtained marks and zero total are rejected.
+- These are source assertions and isolated logic checks, not full browser or assistive-technology testing.
+
+REPOSITORY AND DEPLOYMENT
+- Review branch: audit/safe-seo-calculator-fixes-2026-11-23; before this follow-up, comparison with main was 36 commits ahead and 0 behind.
+- PR #13 was open, draft and mergeable at the time of review. Its head was b40ffaaa91306082440929eb45b9191442ce9e99; the combined Netlify deploy-preview status for that head was SUCCESS.
+- The new code commits trigger a new preview/check. The previous head's green status does not validate these new changes; check the new commit status before considering merge.
+- No merge, production deployment or domain change was performed.
+
+CURRENT PRIORITIES / BLOCKERS
+- Investigate the sharp property-level impression drop after 2026-11-21. Do not attribute it to an algorithm update, deindexing or a site change without URL Inspection and the Search Console UI comparison.
+- The International GPA page appears in Search Analytics under both .html and extensionless URL variants. Source canonical and sitemap use .html; actual live redirects and Google's selected canonical are not verified. The web page-inspection service could not access the live domain in this run, and Netlify management is not connected. Do not change global URL rules speculatively.
+- The CGPA guide improvement is already present on main: its file blob SHA matches the separate PR #1 branch. Do not duplicate the same article change; reconcile or close stale PRs only after reviewing their full diffs.
+- Google Search Console URL Inspection API access is still required for per-URL indexing and Google-selected canonical results: https://www.googleapis.com/auth/webmasters.readonly and permission to inspect sc-domain:studentcalcglobal.com.
+- Google PageSpeed connector is available but has no connected account. It requires https://studentcalcglobal.com/ and a Google PageSpeed Insights API key entered through the secure connector authorization flow; do not paste the key into chat.
+- Netlify management is not connected; production redirects, headers and deployment settings cannot be inspected.
+- AdSense diagnostic details are not connected; no rejection cause or approval outcome is inferred.
+- No backlinks, invented grading data, search-volume estimates, guaranteed rankings or indexed-URL counts are claimed.
