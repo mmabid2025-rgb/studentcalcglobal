@@ -120,7 +120,8 @@ function initTool(){
       weighted+=v*w;totalWeight+=w;used++;
     }
     if(!used||totalWeight<=0){inputError("Enter at least one assessment and a positive total weight.");return;}
-    result(`<span>Weighted grade</span><strong>${fmt(weighted/totalWeight)}%</strong><span>Total weight entered: ${fmt(totalWeight,1)}%.</span>`);
+    if(Math.abs(totalWeight-100)>0.01){inputError("Assessment weights must total 100% to calculate a final grade. Current total: "+fmt(totalWeight,1)+"%.");return;}
+    result(`<span>Final weighted grade</span><strong>${fmt(weighted/100)}%</strong><span>All entered assessment weights total 100%.</span>`);
   };
   if(page==="marks")$("#calc").onclick=()=>{
     let total=0,count=0;
