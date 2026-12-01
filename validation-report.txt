@@ -360,3 +360,42 @@ CURRENT PRIORITIES / BLOCKERS
 - Netlify management is not connected; production redirects, headers and deployment settings cannot be inspected.
 - AdSense diagnostic details are not connected; no rejection cause or approval outcome is inferred.
 - No backlinks, invented grading data, search-volume estimates, guaranteed rankings or indexed-URL counts are claimed.
+
+
+NEW WEIGHTED-GRADE CALCULATOR CORRECTION — 2026-12-01
+- Found that the page described a final weighted grade but the JavaScript normalized by whatever partial weight total was entered. Example: 80% at 20% weight and 60% at 20% weight returned 70%, which is only the average of the entered assessments, not the final course grade when 60% of the course remains unaccounted for.
+- The audit branch now requires all entered assessment weights to total 100% (±0.01 tolerance) before returning a final grade. The displayed result is the sum of score × weight / 100.
+- The page now explains the 100% requirement, associates all assessment fields with the helper text, and caps each weight at 100%.
+- This intentionally treats the tool as a final-grade calculator. A separate current/partial weighted-average tool would need a different name and explicit interpretation.
+
+TARGETED TESTS
+- 80 at 20% + 60 at 80% = 64.00% (valid 100% total).
+- 80 at 20% + 60 at 20% = rejected (40% total).
+- 100 at 100% = 100.00%.
+- Negative weights, weights over 100%, incomplete score/weight pairs and no entered rows are rejected.
+- Static assertions: 4 fields reference #weightHelp; four weight fields have max=100; helper text states 100% total; JS rejects non-100% totals.
+- Tests are isolated arithmetic/source assertions, not browser QA.
+
+SEARCH CONSOLE DIAGNOSTIC — 2026-12-01
+- Fresh Search Analytics requested with include_fresh_data=true; latest daily row available was 2026-11-30.
+- Property-level daily totals: 2026-11-03–16 = 355 impressions / 6 clicks / 1.69% CTR / impression-weighted position 29.42; 2026-11-17–30 = 19 impressions / 3 clicks / 15.79% CTR / weighted position 14.47. The latest 14-day period has a tiny denominator and preliminary fresh data; its CTR and position are not meaningful evidence of improvement.
+- Page-by-date data indicates a broad reduction after 2026-11-16 across multiple URLs, not just one page: Study Hours 84 impressions before vs 6 after; CGPA article 49 vs 1; Credit Hours 43 vs 3; Course Credits article 41 vs 1; Grading Systems guide 43 vs 5. Page-level rows can exceed property totals because of Search Analytics aggregation/URL dimensions; do not sum them as sitewide traffic.
+- Search Analytics page rows for 2026-11-01–30 show homepage 31 impressions / 8 clicks; Study Hours 90 / 0; CGPA guide 50 / 0; Credit Hours 46 / 0; Course Credits 42 / 0; Grading Systems guide 48 / 1; International GPA .html 40 / 0 and extensionless 7 / 0.
+- Query examples for 2026-11-01–30: "how to calculate cgpa" 8 impressions at average position 60.5; "how to calculate cgpa in university" 5 at 43; "gpa calculator international students" 1 at 10; "do classes with more credits affect your gpa more" 1 at 9. Query rows omit anonymized searches and are not search-volume estimates.
+- Sitemap summary: 30 submitted, 0 errors, 0 warnings; deprecated indexed field is 0 and not treated as an indexed-page count. Repository sitemap.xml currently lists 29 URL entries; reconcile the discrepancy with Search Console before assuming a missing page.
+- Latest daily data includes preliminary rows through 2026-11-30. Do not attribute the sharp impression decline to deindexing, an algorithm update or a deployment without URL Inspection and a finalized Search Console comparison.
+
+LIVE-SITE / REPOSITORY REVIEW
+- Main robots.txt allows crawling and points to https://studentcalcglobal.com/sitemap.xml.
+- Main sitemap.xml contains 29 <loc> entries (not 30); Search Console sitemap summary reports 30 submitted. Reconcile actual sitemap parsing/reporting with Search Console's submitted count.
+- Main homepage already links to University Directory and Grade Converter; no additional homepage navigation change is needed.
+- Main and audit-branch homepage blob SHA match; main and audit-branch CGPA guide blob SHA match. The prior CGPA-guide improvement is already in main and should not be duplicated.
+- Main branch has no _redirects or netlify.toml file. The audit branch adds _redirects for legacy article aliases and /index.html; live redirect behavior cannot be verified without Netlify/HTTP access.
+- Direct HTTP checks from the current environment failed DNS resolution for studentcalcglobal.com, and the web inspection service could not open the live URLs. Do not infer status codes or canonical redirects from repository source alone.
+- Search Console reports most pages under extensionless URLs, while sitemap and source canonicals use .html; International GPA appears under both forms. Google-selected canonical and live redirect chain remain unknown.
+
+BLOCKERS
+- URL Inspection requires a direct Search Console API client/connector exposing the URL Inspection endpoint, OAuth scope https://www.googleapis.com/auth/webmasters.readonly, and permission for sc-domain:studentcalcglobal.com. The current Windsor.ai Search Console connector only exposes Search Analytics and sitemap summary.
+- Google PageSpeed connector is available but not connected. Its manual setup requires url=https://studentcalcglobal.com/ and a sensitive Google PageSpeed Insights API key entered in the secure connector form: https://onboard.windsor.ai/connect?connector=google_pagespeed&next=/app/google_pagespeed&user=MjE0ODc3NDg1MA.Ez6k76XAH0T3G7KKjbUgvp_erVQ.
+- Netlify management is not connected; production redirects, headers, deploy configuration and manual preview QA cannot be inspected.
+- No AdSense diagnostic integration; rejection reason and approval outcome remain unknown.
