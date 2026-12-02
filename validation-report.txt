@@ -399,3 +399,36 @@ BLOCKERS
 - Google PageSpeed connector is available but not connected. Its manual setup requires url=https://studentcalcglobal.com/ and a sensitive Google PageSpeed Insights API key entered in the secure connector form: https://onboard.windsor.ai/connect?connector=google_pagespeed&next=/app/google_pagespeed&user=MjE0ODc3NDg1MA.Ez6k76XAH0T3G7KKjbUgvp_erVQ.
 - Netlify management is not connected; production redirects, headers, deploy configuration and manual preview QA cannot be inspected.
 - No AdSense diagnostic integration; rejection reason and approval outcome remain unknown.
+
+
+DAILY REVIEW — 2026-12-02 (fresh Search Console + GitHub inspection)
+
+SEARCH CONSOLE
+- Property: sc-domain:studentcalcglobal.com. Search Analytics returned daily rows through 2026-12-01; data_fetched_at for this pull was 2026-12-02T03:59:24. include_fresh_data=true was used. Latest rows may still be preliminary.
+- Matched 14-day property-level totals: 2026-11-03–16 = 355 impressions / 6 clicks; 2026-11-17–30 = 19 impressions / 3 clicks. The latest period is down 94.6% in impressions and 50% in clicks. Do not infer a cause from Search Analytics alone.
+- The 19 impressions in Nov 17–30 were concentrated on Nov 17 (14), Nov 19 (1), Nov 22 (2), Nov 27 (1), and Nov 28 (1). Several days reported zero impressions, including Nov 18, Nov 20–21, Nov 23–26, and Nov 29–30. Dec 1 also returned zero. This is a serious property-level visibility signal, but not proof of deindexing or an algorithm change.
+- Last-28-day page report: homepage 25 impressions / 8 clicks; Study Hours 90 / 0 / average position 7.93; CGPA guide 50 / 0 / 60.26; Grading Systems guide 48 / 1 / 46.04; Credit Hours 46 / 0 / 11.11; Course Credits guide 42 / 0 / 22.26; International GPA .html 40 / 0 / 42.28 and extensionless 7 / 0 / 9.57. Page rows are a separate dimension and are not additive sitewide totals.
+- Query report returned 57 visible rows. Examples: “how to calculate cgpa” 8 impressions at position 60.5; “cgpa formula” 3 at 70.67; “gpa calculator europe” 3 at 82; “study calculator” 2 at 38; “gpa calculator international students” 1 at 10. These are low-volume observations, not search-volume estimates; anonymized queries are omitted.
+- Sitemap summary: 30 submitted, 0 errors, 0 warnings; last downloaded 2026-11-27. Main-branch sitemap.xml contains exactly 30 <loc> entries. Correction: an earlier audit note counted 29; that count was incorrect. The deprecated indexed field returned 0 and is not an indexed-URL count.
+
+REPOSITORY / PR
+- Re-inspected main and the separate audit branch. Main robots.txt allows crawling and points to sitemap.xml. No new source-code defect was verified today beyond the existing audit branch changes; no additional code edit was made to avoid adding speculative changes.
+- PR #13 remains open and draft, base main, branch audit/safe-seo-calculator-fixes-2026-11-23, 42 commits ahead / 0 behind, 17 changed files, mergeable=true at fetch time. Head before this report update: 31999608c80ca95317f3bcdebb34be4326605079.
+- The PR includes validation/accessibility fixes across calculators, the weighted-grade 100%-weight requirement, safer country directory defaults, and legacy redirects. The main GPA and CGPA pages have their own institution-scale validation; do not assume all calculators use the shared app.js handlers.
+- Netlify PR comment reports deploy-preview SUCCESS for commit 31999608c80ca95317f3bcdebb34be4326605079. This confirms deployment status only, not visual/mobile/keyboard/screen-reader QA.
+- No merge, production deployment, domain change, or new code modification was performed. This report update is committed only to the existing review branch and will trigger a new deploy preview.
+
+TOP PRIORITIES
+1. Investigate the Nov 17–Dec 1 property-level Search Console decline with URL Inspection and compare finalized vs fresh data.
+2. Inspect homepage, Study Hours, CGPA guide, Credit Hours, and both International GPA URL variants.
+3. Verify live redirects and Google's selected canonical for .html vs extensionless URLs.
+4. Improve the CGPA article using actual low-volume query evidence; do not rewrite Study Hours title solely from the current query sample.
+5. Obtain PageSpeed data and complete manual browser/mobile/accessibility QA before merge.
+
+BLOCKERS
+- URL Inspection requires a direct Search Console API connection exposing the URL Inspection endpoint, OAuth scope https://www.googleapis.com/auth/webmasters.readonly, and permission to inspect sc-domain:studentcalcglobal.com. Windsor.ai Search Console currently exposes Search Analytics and sitemap summaries only.
+- PageSpeed connector is available but not connected; it requires https://studentcalcglobal.com/ and a Google PageSpeed Insights API key entered in the secure connector flow. Do not paste the key into chat.
+- Netlify management is not connected. Production redirects/headers/settings and live HTTP status cannot be verified; web and direct HTTP inspection failed to resolve the domain in this run.
+- AdSense diagnostics are not connected; no rejection cause or approval outcome is inferred.
+- Country grading dataset: 240 entries remain unverified and hidden by default; 12 entries have documented references, including institution-specific examples. No grading values were added.
+- No backlinks, fabricated traffic, search volumes, ranking guarantees, or indexed-page count are claimed.
