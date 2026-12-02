@@ -45,7 +45,9 @@ function initTool(){
     const cur=readNum("#current"),weight=readNum("#weight"),target=readNum("#target");
     if(cur===null||weight===null||target===null||cur<0||cur>100||weight<0||weight>=100||target<0||target>100){inputError("Enter a current grade and target from 0–100, and a current-grade weight from 0–99.");return;}
     const need=(target-cur*(weight/100))/((100-weight)/100);
-    result(`<span>Required exam score</span><strong>${fmt(need)}%</strong><span>${need>100?"The target is not mathematically reachable with the remaining assessment weight.":need<=0?"You already meet or exceed the target before the exam.":"You need approximately this score on the remaining assessment."}</span>`);
+    const displayedNeed=Math.max(0,need);
+    const message=need>100?"The target is not mathematically reachable with the remaining assessment weight.":need<=0?"You already meet or exceed the target before the exam; 0% on the remaining assessment would still meet it.":"You need approximately this score on the remaining assessment.";
+    result(`<span>Required exam score</span><strong>${fmt(displayedNeed)}%</strong><span>${message}</span>`);
   };
   if(page==="attendance")$("#calc").onclick=()=>{
     const held=readNum("#held"),att=readNum("#attended"),target=readNum("#target");
