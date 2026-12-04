@@ -452,3 +452,46 @@ DAILY REVIEW — 2026-12-03 (fresh connected data)
 - Test/verification this run: latest Search Console rows retrieved with include_fresh_data=true; sitemap count verified as 30; main robots.txt and homepage canonical/favicon references inspected; existing PR body and branch history inspected. No browser, mobile, keyboard, screen-reader or Core Web Vitals test was possible in this run.
 - Blockers: Search Console URL Inspection requires direct API access with OAuth scope https://www.googleapis.com/auth/webmasters.readonly and permission for sc-domain:studentcalcglobal.com; current connector only exposes Search Analytics and sitemap summaries. PageSpeed connector is not connected and requires site URL plus API key in its secure flow. Netlify management is not connected, so production redirects/headers and live deployment history cannot be verified. The 30-day Windsor.ai trial prevents fetching the earlier Nov 1–3 data today. AdSense diagnostics remain unavailable.
 - Next: monitor finalized data; use URL Inspection on homepage, Study Hours, CGPA, Credit Hours and both International GPA URL variants; check deployment and canonical behavior once Netlify/API access is available; complete manual preview QA before merge.
+
+
+FOLLOW-UP REVIEW — 2026-12-04
+================================
+
+SEARCH CONSOLE (connected domain property sc-domain:studentcalcglobal.com)
+- Freshest daily rows returned cover 2026-11-04 through 2026-12-01 (28 dates); no daily row was returned for Dec 2–4, so do not describe those dates as checked.
+- Property-level daily aggregate: 373 impressions and 9 clicks across returned dates.
+- 2026-11-04 to 2026-11-16: 354 impressions / 6 clicks across 13 returned dates.
+- 2026-11-17 to 2026-11-30: 19 impressions / 3 clicks across 14 dates. The sharp drop remains visible in the connector data; it is not evidence by itself of deindexing or an algorithm update. Search Console data can be delayed/partial; investigate with URL Inspection and finalized data.
+- Recent rows: Nov 25 0 impressions; Nov 26 0; Nov 27 1; Nov 28 1 impression/1 click; Nov 29 0; Nov 30 0; Dec 1 0. Sparse sample; do not interpret the resulting CTR or average position as a stable trend.
+- Page-level data for Nov 4–28 includes Study Hours, CGPA, Credit Hours and Course Credits pages; these page rows are dimension-specific and must not be summed as sitewide totals.
+
+SITEMAP RECONCILIATION — NEW HIGH-PRIORITY FINDING
+- Search Console Sitemaps table reports https://studentcalcglobal.com/sitemap.xml with 90 submitted URLs, 0 errors, 0 warnings; last submitted 2026-11-22 and last downloaded 2026-11-27.
+- The current main-branch sitemap.xml fetched from GitHub contains 30 <url> entries. This is a material mismatch (90 reported submitted vs 30 current repository entries) and must be investigated: possible stale Google submission snapshot, sitemap index/child behavior, or a different deployed sitemap than the repository file. Do not claim 30 submitted in Search Console, and do not infer 90 currently valid/indexed URLs.
+- robots.txt on main allows crawling and points to https://studentcalcglobal.com/sitemap.xml.
+- The sitemap entries use .html URLs, while Search Analytics has returned some extensionless URL variants. URL Inspection and live HTTP response/redirect checks are needed before modifying canonicals or redirects.
+
+GITHUB REPOSITORY REVIEW
+- Confirmed repository mmabid2025-rgb/studentcalcglobal, default branch main; linked GitHub installation has push/admin permissions.
+- Open PR #13 is a draft, with a consolidated audit branch. Other open drafts include #1, #6, #7, #8, #10 and #11; overlapping changes should be reconciled rather than merged separately.
+- Branch _redirects has six forced 301 rules for legacy root article aliases and /index.html. Main has no _redirects file. These redirect rules remain unverified against live Netlify responses; do not merge until redirect destinations/statuses are checked.
+- Branch app.js review found a high-impact calculator-quality issue: calcInternationalGPA silently ignored incomplete/invalid course rows and calculated from only the remaining valid rows. This could produce a misleading GPA.
+
+NEW SAFE BRANCH FIXES (2026-12-04)
+- Updated app.js on audit/safe-seo-calculator-fixes-2026-11-23 to require every course row to have a grade and positive credit value; reject negative/non-numeric grades and invalid credits; calculate the credit-weighted GPA only when all rows are complete; show a scale-consistency caveat.
+- Removed unsupported linear raw/max*target conversion from the international scale converter. It now explains that grading scales are not necessarily linear/comparable and directs users to the receiving university's published conversion table or credential-evaluation method. No country conversion data was invented.
+- Commits: 0feeb7f0c80326ba34246f7d226de89776f8eb60 (course-row validation); b33ceb9af21558d2a76dfee8173560a983e09689 (disable unsupported linear scale conversion).
+- Static source assertions passed: 5/5 for complete-row validation, negative-grade rejection, positive-credit validation, weighted average and scale caveat; 3/3 for removal of linear conversion, official-policy warning and guarded result output. These are source assertions, not browser tests.
+- No merge or production deployment performed. New commits require fresh CI/Netlify preview status; do not assume prior preview checks cover these commits.
+
+OTHER QUALITY FINDINGS
+- app.js still contains generic calculator handlers that parse blank/invalid numeric values with parseFloat/num fallback and can silently turn missing inputs into zero. The prior page-specific validation work should be systematically tested against the actual DOM wiring; do not assume every calculator path is covered by generic checks.
+- The GPA converter's grade-scale direction safeguard exists, but manual interaction and assistive-technology testing remain outstanding.
+- Country grading dataset and source cautions are preserved; no unverified country values or backlink/traffic/AdSense claims added.
+
+BLOCKERS / REQUIRED CONNECTIONS
+- Per-URL indexing and Google-selected canonical: Search Console URL Inspection API authorization with OAuth scope https://www.googleapis.com/auth/webmasters.readonly and permission for sc-domain:studentcalcglobal.com. Current Search Console connector provides Search Analytics and sitemap summaries only.
+- Performance/Core Web Vitals: Google PageSpeed connector account is not connected; setup requires https://studentcalcglobal.com/ and a Google PageSpeed Insights API key entered through the secure connector flow (never in chat).
+- Production response headers, actual redirects and Netlify deploy configuration: Netlify management connection is not connected.
+- Browser QA: current tools confirm source content and GitHub state but do not provide a reliable rendered preview session; mobile, keyboard and screen-reader tests remain unverified.
+- No AdSense diagnostic access; exact rejection details must be obtained from the AdSense Sites page before assigning a cause.
