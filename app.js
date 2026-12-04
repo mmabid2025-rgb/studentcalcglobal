@@ -91,16 +91,9 @@ function calcInternationalGPA(){
   out.textContent=(points/totalCredits).toFixed(2)+' GPA, weighted across '+rows.length+' complete course(s). Confirm that all grade points use the same institutional scale.';
 }
 function convertInternationalScale(){
-  const raw=parseFloat(document.querySelector('#rawScore')?.value);
-  const max=parseFloat(document.querySelector('#maxScale')?.value);
-  const target=parseFloat(document.querySelector('#targetScale')?.value);
   const out=document.querySelector('#convResult');
   if(!out) return;
-  if(!Number.isFinite(raw)||!Number.isFinite(max)||!Number.isFinite(target)||max<=0){
-    out.textContent='Enter valid values'; return;
-  }
-  const converted=Math.max(0,Math.min(target,raw/max*target));
-  out.textContent=converted.toFixed(2)+' / '+target;
+  out.textContent='No automatic conversion is provided: grading scales are not necessarily linear or directly comparable. Use the receiving university’s published conversion table or credential-evaluation method.';
 }
 function renderCountryDirectory(data){
   const el=document.querySelector('#countryList');
