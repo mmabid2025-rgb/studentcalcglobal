@@ -512,3 +512,6 @@ DAILY REVIEW — 2026-12-05 (fresh connected data)
 
 DATA ARITHMETIC CORRECTION — 2026-12-05
 - Correction to the immediately preceding 2026-12-05 note: summing the 28 returned daily rows (2026-11-05 through 2026-12-02) gives 372 impressions, not 365. The 2026-11-05–18 subtotal is 366 impressions (not 354); 2026-11-19–2026-12-02 is 6 impressions (not 5). Click totals remain 9 across all 28 rows, and 4 clicks in the latter 14-day period. Use these corrected sums; the per-day records remain the source of truth. The trend is still a sharp reduction, with only six impressions in the latest 14 returned days.
+
+CLICK TOTAL CORRECTION — 2026-12-05
+- The corrected 2026-11-19–2026-12-02 period has 6 impressions and 3 clicks (Nov 19, Nov 22 and Nov 28 each recorded one click). The 2026-11-05–2026-11-18 period has 366 impressions and 6 clicks. Across all 28 returned dates, totals are 372 impressions and 9 clicks. The earlier correction note's reference to 4 clicks in the latter period was incorrect; use 3.
