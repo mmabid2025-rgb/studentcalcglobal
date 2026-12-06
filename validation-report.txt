@@ -530,3 +530,7 @@ DAILY REVIEW — 2026-12-06 (fresh connected data)
 - Outstanding: URL Inspection selected-canonical/indexing status; actual HTTP redirects and production headers; browser/mobile/keyboard/screen-reader testing; PageSpeed/Core Web Vitals. Search Console force_refresh is unavailable on the current Windsor.ai TRIAL plan (error explicitly says force_refresh=partial is unavailable); cached/returned data was used. Do not claim a fresh forced pull.
 - Required access: Search Console URL Inspection API OAuth scope https://www.googleapis.com/auth/webmasters.readonly and permission for sc-domain:studentcalcglobal.com; Google PageSpeed connector authorization plus site URL https://studentcalcglobal.com/ and API key entered only through its secure connection flow; Netlify management connection for deploy history/redirects/headers. AdSense cannot be diagnosed without exact Sites-page rejection details.
 - Production safety: no changes to main, no merge, no production deployment, no domain or country-grading-data changes.
+
+
+ARITHMETIC CORRECTION — 2026-12-06
+- Correction to the daily review entry above: the 2026-11-08–21 daily rows contain 6 clicks, not 5 (Nov 12: 3; Nov 15: 1; Nov 16: 1; Nov 19: 1). The 2026-11-22–2026-12-05 rows contain 2 clicks. Therefore the matched-window comparison is 341 impressions / 6 clicks versus 6 impressions / 2 clicks. The 28-day returned total is 347 impressions / 8 clicks. Impression reduction is 98.24%; click reduction is 66.7%. Use this correction over the earlier 2026-12-06 bullet.
