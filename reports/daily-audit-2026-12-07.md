@@ -9,7 +9,7 @@ Property: sc-domain:studentcalcglobal.com. Connected daily Search Analytics retu
 Daily property totals:
 - 2026-11-09 through 2026-11-16: 301 impressions, 5 clicks (8 days).
 - 2026-11-17 through 2026-12-05: 21 impressions, 3 clicks (19 days).
-- Matched 8-day comparison: 2026-11-09 through 2026-11-16 = 301 impressions, 5 clicks; 2026-11-17 through 2026-11-24 = 18 impressions, 2 clicks. This is a 94.0% reduction in impressions. These are returned daily property-level rows; the more recent data may still be preliminary.
+- Matched 8-day comparison: 2026-11-09 through 2026-11-16 = 301 impressions, 5 clicks; 2026-11-17 through 2026-11-24 = 17 impressions, 2 clicks. This is a 94.4% reduction in impressions. These are returned daily property-level rows; the more recent data may still be preliminary.
 - The full returned 27-day total is 322 impressions and 8 clicks. Do not compare this unequal-length window directly with the earlier 8-day period.
 - Daily records contain zeros on multiple dates from Nov 18 onward. This is a serious visibility signal, but does not by itself prove deindexing, a penalty, or an algorithm update.
 
