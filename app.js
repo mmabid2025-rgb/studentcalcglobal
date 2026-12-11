@@ -71,27 +71,29 @@ function addInternationalCourse(){
   wrap.appendChild(div);
 }
 function calcInternationalGPA(){
-  const grades=[...document.querySelectorAll('#courses .grade')];
-  const credits=[...document.querySelectorAll('#courses .credit')];
-  let points=0,totalCredits=0;
-  grades.forEach((g,i)=>{
-    const a=parseFloat(g.value), c=parseFloat(credits[i]?.value);
-    if(Number.isFinite(a)&&Number.isFinite(c)&&c>0){points+=a*c; totalCredits+=c;}
-  });
+  const rows=[...document.querySelectorAll('#courses .course')];
   const out=document.querySelector('#gpaResult');
-  if(out) out.textContent=totalCredits ? (points/totalCredits).toFixed(2) : 'Enter grades and credits';
+  if(!out) return;
+  if(!rows.length){out.textContent='Add at least one course.';return;}
+  let points=0,totalCredits=0;
+  for(let i=0;i<rows.length;i++){
+    const gradeInput=rows[i].querySelector('.grade');
+    const creditInput=rows[i].querySelector('.credit');
+    const gradeRaw=gradeInput?.value.trim()??'';
+    const creditRaw=creditInput?.value.trim()??'';
+    if(!gradeRaw||!creditRaw){out.textContent='Complete both grade points and credits for every course, or remove the unused row.';return;}
+    const grade=Number(gradeRaw),credits=Number(creditRaw);
+    if(!Number.isFinite(grade)||grade<0||!Number.isFinite(credits)||credits<=0){
+      out.textContent='Enter a non-negative grade and positive credit value for every course.';return;
+    }
+    points+=grade*credits;totalCredits+=credits;
+  }
+  out.textContent=(points/totalCredits).toFixed(2)+' GPA, weighted across '+rows.length+' complete course(s). Confirm that all grade points use the same institutional scale.';
 }
 function convertInternationalScale(){
-  const raw=parseFloat(document.querySelector('#rawScore')?.value);
-  const max=parseFloat(document.querySelector('#maxScale')?.value);
-  const target=parseFloat(document.querySelector('#targetScale')?.value);
   const out=document.querySelector('#convResult');
   if(!out) return;
-  if(!Number.isFinite(raw)||!Number.isFinite(max)||!Number.isFinite(target)||max<=0){
-    out.textContent='Enter valid values'; return;
-  }
-  const converted=Math.max(0,Math.min(target,raw/max*target));
-  out.textContent=converted.toFixed(2)+' / '+target;
+  out.textContent='No automatic conversion is provided: grading scales are not necessarily linear or directly comparable. Use the receiving university’s published conversion table or credential-evaluation method.';
 }
 function renderCountryDirectory(data){
   const el=document.querySelector('#countryList');
