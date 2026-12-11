@@ -33,7 +33,7 @@ Repository XML inspection: `main` sitemap has 30 <loc> entries; audit branch sit
 ## GitHub state
 Repository: `mmabid2025-rgb/studentcalcglobal`.
 Audit branch: `audit/safe-seo-calculator-fixes-2026-11-23`.
-Comparison with main: 59 commits ahead, 0 behind; current branch head from PR #13 is `19ef8e4107c72b5b9aea4670ad19a4b24c888e22`.
+Comparison with main: 61 commits ahead, 0 behind; current branch head from PR #13 is `19ef8e4107c72b5b9aea4670ad19a4b24c888e22`.
 PR #13 is open, draft, unmerged; GitHub currently reports mergeable=true. Six other open drafts are #11, #10, #8, #7, #6 and #1. PR #6 and #1 currently report mergeable=false. Do not merge the 59-commit batch or overlapping PRs without reconciliation and QA.
 
 Main `assets/app.js` converts missing/invalid values to zero via `num()`; its GPA loop accumulates credits/points without rejecting partially completed rows. The audit branch adds `readNum()`, distinguishes blank inputs, adds course input accessible names and validation. Targeted source-presence assertions on the audit-branch JS: readNumDefined=PASS; blankInputDistinguished=PASS; ariaLabelsForCourseInputs=PASS; incompleteCourseGuard=FAIL; weightedValidationPresent=PASS. These are static source assertions only, not runtime/browser tests.
