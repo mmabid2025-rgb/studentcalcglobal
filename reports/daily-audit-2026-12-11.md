@@ -5,11 +5,11 @@ Property: `sc-domain:studentcalcglobal.com`. Retrieved from the connected Search
 
 Daily property-level impressions:
 - Nov 11–17: 263 impressions.
-- Nov 18–24: 4 impressions.
+- Nov 18–24: 3 impressions.
 - Nov 25–Dec 1: 2 impressions.
 - Dec 2–8: 3 impressions.
 
-Matched seven-day comparison (Nov 11–17 vs Nov 18–24): impressions fell from 263 to 4 (98.5% decline). The next two seven-day periods remain at 2 and 3 impressions. Clicks across the returned 28 daily rows total 8. CTR and average position are non-additive and are not summed.
+Matched seven-day comparison (Nov 11–17 vs Nov 18–24): impressions fell from 263 to 3 (98.9% decline). The next two seven-day periods remain at 2 and 3 impressions. Clicks across the returned 28 daily rows total 8. CTR and average position are non-additive and are not summed.
 
 Page-dimension results for Nov 11–Dec 10 connector query:
 - Study Hours Calculator: 70 impressions, 0 clicks, average position 7.06.
