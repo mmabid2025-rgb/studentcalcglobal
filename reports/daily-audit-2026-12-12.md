@@ -7,7 +7,7 @@
 
 ## Search Console trend
 Daily property totals grouped into comparable seven-day windows:
-- Nov 15–21: 123 impressions, 2 clicks.
+- Nov 15–21: 123 impressions, 3 clicks.
 - Nov 22–28: 4 impressions, 2 clicks.
 - Nov 29–Dec 5: 2 impressions, 0 clicks.
 - Dec 2–8: 3 impressions, 0 clicks.
