@@ -1,0 +1,35 @@
+# StudentCalcGlobal - Netlify redirects prepared 2026-12-20, updated 2026-12-24 (33 rules)
+# Force every .html URL to its clean version (301).
+/index.html / 301!
+/articles/index.html /articles/ 301!
+/about.html /about 301!
+/age-calculator.html /age-calculator 301!
+/aggregate-calculator.html /aggregate-calculator 301!
+/articles/choosing-gpa-scale.html /articles/choosing-gpa-scale 301!
+/articles/course-credits-and-gpa.html /articles/course-credits-and-gpa 301!
+/articles/gpa-vs-cgpa.html /articles/gpa-vs-cgpa 301!
+/articles/grading-systems-around-world.html /articles/grading-systems-around-world 301!
+/articles/how-to-calculate-cgpa.html /articles/how-to-calculate-cgpa 301!
+/attendance-calculator.html /attendance-calculator 301!
+/cgpa-calculator.html /cgpa-calculator 301!
+/cgpa-to-percentage.html /cgpa-to-percentage 301!
+/contact.html /contact 301!
+/country-grading-systems.html /country-grading-systems 301!
+/credit-hours-calculator.html /credit-hours-calculator 301!
+/exam-countdown.html /exam-countdown 301!
+/final-grade-calculator.html /final-grade-calculator 301!
+/gpa-calculator.html /gpa-calculator 301!
+/grade-calculator.html /grade-calculator 301!
+/international-gpa-calculator.html /international-gpa-calculator 301!
+/marks-calculator.html /marks-calculator 301!
+/percentage-calculator.html /percentage-calculator 301!
+/privacy.html /privacy 301!
+/scholarship-calculator.html /scholarship-calculator 301!
+/study-hours-calculator.html /study-hours-calculator 301!
+/terms.html /terms 301!
+/tuition-calculator.html /tuition-calculator 301!
+/weighted-grade-calculator.html /weighted-grade-calculator 301!
+/university-directory.html /university-directory 301!
+/grade-converter.html /grade-converter 301!
+/cgpa-calculator-pakistan.html /cgpa-calculator-pakistan 301!
+/percentage-to-cgpa-calculator.html /percentage-to-cgpa-calculator 301!

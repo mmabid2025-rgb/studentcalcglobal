@@ -1,7 +1,41 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>Attendance Calculator | StudentCalc Global</title><meta content="Calculate current attendance and how many consecutive classes you may need to attend to reach a target." name="description"/>
-<link href="https://studentcalcglobal.com/attendance-calculator.html" rel="canonical"/><link href="/assets/style.css" rel="stylesheet"/><script defer="" src="/assets/app.js"></script></head>
-<body data-tool="attendance"><header class="site-header"><div class="wrap nav"><a class="brand" href="/">StudentCalc<span>Global</span></a><nav><a href="/#calculators">Calculators</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header>
-<main class="tool-page"><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> / Attendance Calculator</div><div class="tool-layout"><section class="calculator"><h1>Attendance Calculator</h1><label>Classes attended</label><input id="attended" min="0" type="number"/><label>Total classes held</label><input id="held" min="1" type="number"/><label>Target attendance (%)</label><input id="target" max="100" min="0" type="number" value="75"/><button class="btn primary" id="calc">Calculate</button><div class="result hidden" id="result"></div></section><article class="info"><p class="eyebrow">STUDENTCALC GLOBAL</p><h2>About this calculator</h2><p>Calculate current attendance and how many consecutive classes you may need to attend to reach a target.</p><h2>Important</h2><p>Academic rules, grading scales, attendance policies and admission formulas vary by institution and country. This tool is a general calculator, not an official university decision.</p><h2>Privacy</h2><p>Your inputs are processed in your browser for these tools. No account is required.</p></article></div></div></main>
-<footer><div class="wrap footer"><div><a class="brand" href="/">StudentCalc<span>Global</span></a><p>Free tools for students worldwide.</p></div><div><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div></div><div class="wrap copyright">© 2026 StudentCalc Global.</div></footer></body></html>
+<title>Attendance Calculator — Classes to Reach 75% | StudentCalcGlobal</title><meta content="Calculate your attendance percentage free and see how many classes you must attend to reach 75% or your target. Instant result." name="description"/>
+<link href="https://studentcalcglobal.com/attendance-calculator" rel="canonical"/><link href="/assets/style.css" rel="stylesheet"/><script defer="" src="/assets/app.js"></script><style>.info table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem}.info th,.info td{border:1px solid var(--line);padding:8px 10px;text-align:left}.info th{background:var(--soft)}.info h3{font-size:1.05rem;margin:18px 0 6px}</style></head>
+<body data-tool="attendance"><header class="site-header"><div class="wrap nav"><a class="brand" href="/">StudentCalc<span>Global</span></a><nav><a href="/#calculators">Calculators</a><a href="/about">About</a><a href="/contact">Contact</a></nav></div></header>
+<main class="tool-page"><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> / Attendance Calculator</div><div class="tool-layout"><section class="calculator"><h1>Attendance Calculator</h1><label>Classes attended</label><input id="attended" min="0" type="number"/><label>Total classes held</label><input id="held" min="1" type="number"/><label>Target attendance (%)</label><input id="target" max="100" min="0" type="number" value="75"/><button class="btn primary" id="calc">Calculate</button><div class="result hidden" id="result"></div></section><article class="info"><p class="eyebrow">STUDENTCALC GLOBAL</p>
+<h2>About this calculator</h2>
+<p>Work out your attendance percentage from the classes you attended and the total classes held so far. Enter how many classes you attended and how many were held, and the calculator gives your percentage instantly.</p>
+<p>This is useful for school, college and university students. Many universities in Pakistan and elsewhere require at least 75% attendance to sit in exams, but the rule is not the same everywhere — some institutions require 80%, and some allow less with a fine or a warning. Always check your own institution's rule; this calculator only does the maths.</p>
+<p>Your inputs are processed in your browser. No account is required.</p>
+<h2>Attendance formula</h2>
+<p>Attendance percentage = (Classes attended ÷ Total classes held) × 100</p>
+<p>To use it:</p>
+<ol><li>Enter the classes you attended — only the ones you were present for.</li><li>Enter the total classes held so far — including the ones you missed.</li><li>Read your percentage. For example, 42 classes attended out of 50 held is 84%.</li></ol>
+<p>To find how many more classes you must attend to reach a target, use: Classes needed = (Target percentage ÷ 100) × Total classes expected − Classes already attended. So if 60 classes will be held in total and you have attended 30, you need 45 − 30 = 15 more classes to reach 75%.</p>
+<h2>Worked examples</h2>
+<h3>Example 1 — Safe attendance</h3>
+<p>Classes attended: 42. Total classes held: 50. 42 ÷ 50 × 100 = 84%. This is above the common 75% requirement.</p>
+<h3>Example 2 — Exactly on the line</h3>
+<p>Classes attended: 27. Total classes held: 36. 27 ÷ 36 × 100 = 75%. This meets a 75% rule exactly — one more missed class would drop you below it.</p>
+<h3>Example 3 — How many more classes to reach 75%?</h3>
+<p>You have attended 30 classes out of 40 held, and 20 more classes are still to be held, so the total will be 60. To reach 75% of 60, you need 45 classes in total, so you must attend 15 of the remaining 20.</p>
+<h2>How many classes can you miss and still reach 75%?</h2>
+<p>This table assumes the total number of classes in the term is fixed, and shows the minimum you must attend:</p>
+<table><thead><tr><th>Total classes in term</th><th>Classes you must attend for 75%</th><th>Classes you can miss</th></tr></thead><tbody><tr><td>40</td><td>30</td><td>10</td></tr><tr><td>48</td><td>36</td><td>12</td></tr><tr><td>60</td><td>45</td><td>15</td></tr><tr><td>80</td><td>60</td><td>20</td></tr><tr><td>100</td><td>75</td><td>25</td></tr></tbody></table>
+<p>If your institution requires 80% instead, the numbers are higher — for 60 classes, you would need 48 attended and could miss only 12. Check your rule before planning around this table.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate my attendance percentage?</h3>
+<p>Divide the classes you attended by the total classes held and multiply by 100. For example, 42 ÷ 50 × 100 = 84%.</p>
+<h3>What is the 75% attendance rule?</h3>
+<p>Many universities and colleges require at least 75% attendance to be allowed to sit in exams. It is a common rule, not a universal one — your institution may set 75%, 80%, or a different figure, so confirm it in your handbook or with your department.</p>
+<h3>How many classes do I need to attend to reach 75%?</h3>
+<p>Multiply your target percentage by the total classes expected in the term, then subtract the classes you have already attended. For example, for 75% of 60 classes you need 45 in total.</p>
+<h3>What happens if my attendance is below 75%?</h3>
+<p>It depends on your institution. You may be barred from exams, fined, or given a warning. This calculator cannot tell you your institution's penalty — check with your department as soon as you see you are close to the limit.</p>
+<h3>Does a holiday or a cancelled class count?</h3>
+<p>Only classes actually held count in the total. If a class was cancelled and never held, do not count it in either number. If in doubt, use the total your teacher or department reports.</p>
+<h2>Important</h2>
+<p>Academic rules, grading scales, attendance policies and admission formulas vary by institution and country. This tool is a general calculator, not an official university decision.</p>
+<h2>Related calculators</h2><ul><li><a href="/credit-hours-calculator">Credit Hours Calculator</a></li><li><a href="/study-hours-calculator">Study Hours Calculator</a></li><li><a href="/exam-countdown">Exam Countdown</a></li></ul></article></div></div></main>
+<footer><div class="wrap footer"><div><a class="brand" href="/">StudentCalc<span>Global</span></a><p>Free tools for students worldwide.</p></div><div><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></div><div class="wrap copyright">© 2026 StudentCalc Global.</div></footer></body></html>
